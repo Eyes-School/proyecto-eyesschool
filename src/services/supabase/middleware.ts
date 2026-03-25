@@ -51,7 +51,7 @@ export async function updateSession(request: NextRequest) {
     const { data: userData } = await supabase
       .from('usuario')
       .select('roles(nombreRol)')
-      .eq('correo', user.email)
+      .eq('idUsuario_uuid', user.id)
       .single()
 
     const rol = (userData?.roles as any)?.nombreRol
