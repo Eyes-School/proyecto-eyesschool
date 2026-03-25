@@ -20,6 +20,7 @@ export async function login(prevState: any, formData: FormData) {
 
   // Revisar si hubo error en las credenciales
   if (authError || !authData.user) {
+    console.error("Error en signInWithPassword:", authError?.message)
     return { error: 'Credenciales inválidas, intenta nuevamente.' }
   }
 

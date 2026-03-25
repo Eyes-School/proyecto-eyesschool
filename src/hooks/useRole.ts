@@ -19,10 +19,10 @@ export function useRole() {
     async function fetchRol() {
       try {
         setLoading(true)
-        
+
         // 1. Obtener el usuario autenticado
         const { data: { user }, error: authError } = await supabase.auth.getUser()
-        
+
         if (authError || !user) {
           setRol(null)
           return
@@ -33,7 +33,7 @@ export function useRole() {
         const { data, error: dbError } = await supabase
           .from('usuario')
           .select('roles(nombreRol)')
-          .eq('correo', user.email)
+          .eq('idUsuario_uuid', user.id)
           .single()
 
         if (dbError) {
